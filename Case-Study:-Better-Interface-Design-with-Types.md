@@ -6,12 +6,10 @@ Here, we'll explore a hypothetical situation where we want to increase the capab
 
 # Topics Covered
 
-- [Algebraic Data Types][glossary-algebraic-data-types]
+- [[Glossary: Algebraic Data Types]]
 - [Type Parameter Covariance](https://docs.scala-lang.org/tour/variances.html)
 - `sealed` types
 - `implicit` method injection
-
-[glossary-algebraic-data-types]: Glossary: Algebraic Data Types.md
 
 # What problem are we solving?
 
