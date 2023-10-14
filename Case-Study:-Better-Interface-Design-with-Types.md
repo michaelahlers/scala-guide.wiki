@@ -231,7 +231,7 @@ trait UserService {
 
 And _almost_ the same expression (note the absence of a `Wildcard` case, which we don't need anymore):
 
-```
+```scala
 sealed trait Expression[+A]
 object Expression {
 
@@ -248,7 +248,8 @@ object Expression {
 
 But now we introduce predicates to our request envelope, which may be composed with a lightweight `implicit` syntax:
 
-```scalaimport cats.data.NonEmptyList
+```scala
+import cats.data.NonEmptyList
 import GetUsersRequest.Predicate
 
 case class GetUsersRequest(predicate: Predicate)
