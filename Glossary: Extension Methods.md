@@ -1,6 +1,6 @@
 # Summary
 
-Several terms[^1] have entered the lexicon to describe this pattern: "implicit method injection," "implicit syntax," or denoting a class with operators "rich" (_e.g._, `RichUser`), to name a few, but they're now formally known (in Scala 3) as [extension methods][scala-extension-methods].
+Several terms have entered the lexicon to describe this pattern: "implicit method injection," "implicit syntax," or denoting a class with operators "rich" (_e.g._, `RichUser`), to name a few, but they're now formally known (in Scala 3) as [extension methods][scala-extension-methods].
 
 The premise is simple: make applying functions to values more fluent without introducing methods or employing inheritance.
 
@@ -49,10 +49,6 @@ println(user.fullName)
 We can use this pattern on _any_ class with minimal overhead and retain the ergonomics of methods while employing pure functions that respect encapsulation.
 
 While a trivial example, you'll find this pattern helpful in all kinds of situations.
-
-# Footnotes
-
-[^1] Including an unsavory term I don't care to perpetuate by mentioning it here.
 
 [scala-extension-methods]: https://docs.scala-lang.org/scala3/reference/contextual/extension-methods.html
 [wikipedia-delegation-pattern]: https://en.wikipedia.org/wiki/Delegation_pattern
