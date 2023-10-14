@@ -48,7 +48,7 @@ println(user.fullName)
 
 We can use this pattern on _any_ class with minimal overhead and retain the ergonomics of methods while employing pure functions that respect encapsulation.
 
-While a trivial example, you'll find this pattern helpful in all kinds of scenarios.
+While a trivial example, you'll find this pattern helpful in all kinds of situations.
 
 1. Including an unsavory term I don't care to perpetuate by mentioning it here.
 
