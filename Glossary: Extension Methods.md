@@ -1,6 +1,6 @@
 # Summary
 
-Several terms¹ have entered the lexicon to describe this pattern: "implicit method injection," "implicit syntax," or denoting a class with operators "rich" (_e.g.,_, `RichUser`), to name a few, but they're now formally known (in Scala 3) as [extension methods][scala-extension-methods].
+Several terms¹ have entered the lexicon to describe this pattern: "implicit method injection," "implicit syntax," or denoting a class with operators "rich" (_e.g._, `RichUser`), to name a few, but they're now formally known (in Scala 3) as [extension methods][scala-extension-methods].
 
 The premise is simple: make applying functions to values more fluent without introducing methods or employing inheritance.
 
