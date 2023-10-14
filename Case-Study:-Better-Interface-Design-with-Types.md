@@ -7,9 +7,12 @@ Here, we'll explore a hypothetical situation where we want to increase the capab
 # Topics Covered
 
 - [[Glossary: Algebraic Data Types]]
-- [Type Parameter Covariance](https://docs.scala-lang.org/tour/variances.html)
-- `sealed` types
+- [Covariance][scala-variances]
+- [`sealed` types][scala-pattern-matching]
 - `implicit` method injection
+
+[scala-variances]: https://docs.scala-lang.org/tour/variances.html
+[scala-pattern-matching]: https://docs.scala-lang.org/tour/pattern-matching.html
 
 # What problem are we solving?
 
