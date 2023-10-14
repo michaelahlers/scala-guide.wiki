@@ -53,15 +53,47 @@ How, exactly, do we achieve that—making invalid states impossible to represent
 
 Let's consider our service definition:
 
-https://github.com/michaelahlers/scala-examples/blob/42960fb5ae25bbd57355d72296b620ab3614fce9/src/main/scala/betterInterfaceDesignWithTypes/setup/UserService.scala#L3-L5
+```scala
+trait UserService {
+  def getUsers(request: GetUsersRequest): GetUsersResponse
+}
+```
 
 That already searches by their given and family names:
 
-https://github.com/michaelahlers/scala-examples/blob/42960fb5ae25bbd57355d72296b620ab3614fce9/src/main/scala/betterInterfaceDesignWithTypes/setup/GetUsersRequest.scala#L3-L6
+```scala
+case class GetUsersRequest(
+  givenName: Option[String],
+  familyName: Option[String],
+)
+```
 
 As explained, we quickly see deficiencies from the consumer's perspective:
 
-https://github.com/michaelahlers/scala-examples/blob/42960fb5ae25bbd57355d72296b620ab3614fce9/src/main/scala/betterInterfaceDesignWithTypes/setup/UsageApp.scala#L7-L26
+```scala
+def userService: UserService = ???
+
+/** It's reasonable to expect this returns, perhaps, one famous user. */
+userService
+.getUsers(GetUsersRequest(
+  givenName = Some("Grace"),
+  familyName = Some("Hopper"),
+))
+
+/** Also reasonable to expect all users named "Grace" are returned. */
+userService
+.getUsers(GetUsersRequest(
+  givenName = Some("Grace"),
+  familyName = None,
+))
+
+/** Are no users returned? All of them? (Should that even be allowed? Probably not!) */
+userService
+.getUsers(GetUsersRequest(
+  givenName = None,
+  familyName = None,
+))
+```
 
 And if we need more properties, like a user's email address, phone number, city, and region? We've now conflated inexact identifiers (a user's name and phone number), a positive identifier (their email address), and demographic information (their locale) in the same query type.
 
@@ -84,19 +116,87 @@ As discussed previously, we (specifically, our service's consumers) must wonder 
 
 Same service as before:
 
-https://github.com/michaelahlers/scala-examples/blob/42960fb5ae25bbd57355d72296b620ab3614fce9/src/main/scala/betterInterfaceDesignWithTypes/version1/UserService.scala#L3-L5
+```scala
+trait UserService {
+  def getUsers(request: GetUsersRequest): GetUsersResponse
+}
+```
 
 Before examining our revised request type, let's make a replacement for `Option` (and all the ambiguities it entails) by modeling how our arguments ought to match. Right out the gate, we find our types are themselves a form of documentation our fellow engineers can't miss:
 
-https://github.com/michaelahlers/scala-examples/blob/42960fb5ae25bbd57355d72296b620ab3614fce9/src/main/scala/betterInterfaceDesignWithTypes/version1/Expression.scala#L6-L13
+```scala
+sealed trait Expression[+A]
+object Expression {
+
+  /** Matches [[value]] exactly. */
+  case class Exact[A](value: A) extends Expression[A]
+
+  /** Anything will match. */
+  case object Wildcard extends Expression[Nothing]
+
+  /** Matches when not set. */
+  case object IsNull extends Expression[Nothing]
+
+}
+```
 
 Then, use them to make a `GetUsersRequest` that's expressive and intuitive:
 
-https://github.com/michaelahlers/scala-examples/blob/42960fb5ae25bbd57355d72296b620ab3614fce9/src/main/scala/betterInterfaceDesignWithTypes/version1/GetUsersRequest.scala#L6-L19
+```scala
+sealed trait GetUsersRequest
+object GetUsersRequest {
+
+  case class ByPersonName(
+    givenName: Expression[String],
+    familyName: Expression[String],
+  ) extends GetUsersRequest
+
+  case class ByContactInformation(
+    emailAddress: Expression[String],
+    phoneNumber: Expression[String],
+  ) extends GetUsersRequest
+
+  case class ByLocale(
+    city: Expression[String],
+    region: Expression[String],
+  ) extends GetUsersRequest
+
+}
+```
 
 Which makes our use cases abundantly clear:
 
-https://github.com/michaelahlers/scala-examples/blob/42960fb5ae25bbd57355d72296b620ab3614fce9/src/main/scala/betterInterfaceDesignWithTypes/version1/UsageApp.scala#L9-L35
+```
+def userService: UserService = ???
+
+/** Still likely returns that one famous user. */
+userService
+.getUsers(ByPersonName(
+  givenName = Exact("Grace"),
+  familyName = Exact("Hopper"),
+))
+
+/** ''That'' Grace Hopper in particular! */
+userService
+.getUsers(ByContactInformation(
+  emailAddress = Exact("grace.hopper@navy.mil"),
+  phoneNumber = Wildcard,
+))
+
+/** She might be here. */
+userService
+.getUsers(ByLocale(
+  city = Exact("Arlington"),
+  region = Exact("Virginia"),
+))
+
+/** Added bonus, who hasn't set an email address yet? */
+userService
+.getUsers(ByContactInformation(
+  emailAddress = IsNull,
+  phoneNumber = Wildcard,
+))
+```
 
 We've already achieved some valuable improvements for ourselves and the service's consumers:
 
