@@ -9,7 +9,7 @@ Here, we'll explore a hypothetical situation where we want to increase the capab
 - [`src/main/scala/betterInterfaceDesignWithTypes`](https://github.com/michaelahlers/scala-guide/tree/main/src/main/scala/betterInterfaceDesignWithTypes)
 - [`src/test/scala/betterInterfaceDesignWithTypes`](https://github.com/michaelahlers/scala-guide/tree/main/src/test/scala/betterInterfaceDesignWithTypes)
 
-# See Also
+# Topics
 
 - [[Glossary: Algebraic Data Types]]
 - [Covariance][scala-variances]
