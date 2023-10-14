@@ -7,7 +7,7 @@ Here, we'll explore a hypothetical situation where we want to increase the capab
 # Sources
 
 - [`src/main/scala/betterInterfaceDesignWithTypes`](https://github.com/michaelahlers/scala-guide/tree/main/src/main/scala/betterInterfaceDesignWithTypes)
-- [`src/test/scala/betterInterfaceDesignWithTypes`](https://github.com/michaelahlers/scala-guide/tree/main/src/main/scala/betterInterfaceDesignWithTypes)
+- [`src/test/scala/betterInterfaceDesignWithTypes`](https://github.com/michaelahlers/scala-guide/tree/test/src/main/scala/betterInterfaceDesignWithTypes)
 
 # See Also
 
