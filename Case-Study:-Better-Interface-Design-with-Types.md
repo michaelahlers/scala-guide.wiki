@@ -166,7 +166,7 @@ object GetUsersRequest {
 
 Which makes our use cases abundantly clear:
 
-```
+```scala
 def userService: UserService = ???
 
 /** Still likely returns that one famous user. */
@@ -223,19 +223,115 @@ Let's state upfront: this approach is probably overkill. I'm giving it to inspir
 
 Once again, the same service:
 
-https://github.com/michaelahlers/scala-examples/blob/42960fb5ae25bbd57355d72296b620ab3614fce9/src/main/scala/betterInterfaceDesignWithTypes/version2/UserService.scala#L3-L5
+```scala
+trait UserService {
+  def getUsers(request: GetUsersRequest): GetUsersResponse
+}
+```
 
 And _almost_ the same expression (note the absence of a `Wildcard` case, which we don't need anymore):
 
-https://github.com/michaelahlers/scala-examples/blob/42960fb5ae25bbd57355d72296b620ab3614fce9/src/main/scala/betterInterfaceDesignWithTypes/version2/Expression.scala#L6-L12
+```
+sealed trait Expression[+A]
+object Expression {
+
+  sealed trait NonNull
+
+  /** Matches [[value]] exactly. */
+  case class Exact[A](value: A) extends Expression[A] with NonNull
+
+  /** Matches when not set. */
+  case object IsNull extends Expression[Nothing]
+
+}
+```
 
 But now we introduce predicates to our request envelope, which may be composed with a lightweight `implicit` syntax:
 
-https://github.com/michaelahlers/scala-examples/blob/42960fb5ae25bbd57355d72296b620ab3614fce9/src/main/scala/betterInterfaceDesignWithTypes/version2/GetUsersRequest.scala#L10-L47
+```scalaimport cats.data.NonEmptyList
+import GetUsersRequest.Predicate
+
+case class GetUsersRequest(predicate: Predicate)
+object GetUsersRequest {
+  import Expression._
+
+  sealed trait Predicate
+  object Predicate {
+
+    /** This property isn't nullable, so any expression must be [[NonNull]] (''i.e.'', [[IsNull]] isn't allowed). */
+    case class ByGivenName(expression: Expression[String] with NonNull) extends Predicate
+
+    /** This property isn't nullable, so any expression must be [[NonNull]] (''i.e.'', [[IsNull]] isn't allowed). */
+    case class ByFamilyName(expression: Expression[String] with NonNull) extends Predicate
+
+    case class ByEmailAddress(expression: Expression[String]) extends Predicate
+
+    case class ByPhoneNumber(expression: Expression[String]) extends Predicate
+
+    case class ByCity(expression: Expression[String]) extends Predicate
+
+    case class ByRegion(expression: Expression[String]) extends Predicate
+
+    case class Or(predicates: NonEmptyList[Predicate]) extends Predicate
+    case class And(predicates: NonEmptyList[Predicate]) extends Predicate
+
+    implicit class Ops(private val self: Predicate) extends AnyVal {
+
+      def or(other: Predicate): Predicate = self match {
+        case self: Or => Or(self.predicates :+ other)
+        case self => Or(NonEmptyList.of(self, other))
+      }
+
+      def and(other: Predicate): Predicate = self match {
+        case self: And => And(self.predicates :+ other)
+        case self => Or(NonEmptyList.of(self, other))
+      }
+
+      def |(other: Predicate): Predicate = or(other)
+      def &(other: Predicate): Predicate = and(other)
+
+    }
+
+  }
+
+}
+```
 
 With our newfound expressive capabilities, we can describe any query we want:
 
-https://github.com/michaelahlers/scala-examples/blob/42960fb5ae25bbd57355d72296b620ab3614fce9/src/main/scala/betterInterfaceDesignWithTypes/version2/UsageApp.scala#L10-L34
+```scala
+import Expression._
+import GetUsersRequest._
+import Predicate._
+
+def userService: UserService = ???
+
+/** Again, that one famous user. */
+userService
+.getUsers(GetUsersRequest(
+  ByGivenName(Exact("Grace")) &
+    ByFamilyName(Exact("Hopper")),
+))
+
+/** Still ''that'' Grace Hopper in particular! */
+userService
+.getUsers(GetUsersRequest(
+  ByEmailAddress(Exact("grace.hopper@navy.mil")),
+))
+
+/** She might be here or there, [[https://en.wikipedia.org/wiki/Grace_Hopper according to Wikipedia]]! */
+userService
+.getUsers(GetUsersRequest(
+  (ByCity(Exact("Arlington")) & ByRegion(Exact("Virginia"))) |
+    (ByCity(Exact("New York")) & ByRegion(Exact("New York"))),
+))
+
+/** Added bonus, who hasn't set an email address yet? */
+userService
+.getUsers(GetUsersRequest(
+  ByEmailAddress(IsNull),
+))
+```
 
 Nothing extraneous, total flexibility, and it's drop-dead easy to use. Our consumers can describe whatever they might need with an elegant and simple API.
 
