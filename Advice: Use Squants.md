@@ -4,7 +4,7 @@ I've seen this enough times in my career it's worth mentioning: either out of ig
 
 The Scala ecosystem presents a uniquely powerful framework and library that addresses a dizzyingly wide variety of needs in the form of [Typelevel's Squants project][github-typelevel-squants].
 
-As a library, Squants supports the representation and analysis of physical time and space, information and data rates, and (probably most relevant to my reader) [money, currencies, exchange rates, and prices][github-typelevel-squants-market].
+As a library, Squants supports the representation and analysis of time, space, energy, _et cetera_, but more relevant to my readers is its support for information and data rates (_e.g._, kilobytes, bytes per second), [money, currencies, exchange rates, and prices][github-typelevel-squants-market] (_e.g._, $10, convert Dollars to Yen).
 
 Bonus: it supports the Java Virtual Machine, [JavaScript][scala-js], and [native][scala-native] compilation targets.
 
