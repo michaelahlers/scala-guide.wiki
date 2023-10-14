@@ -4,7 +4,7 @@ We can bring [[Algebraic Data Types|Glossary: Algebraic Data Types]] to bear on 
 
 Here, we'll explore a hypothetical situation where we want to increase the capabilities of a service and help consumers better understand how to use it.
 
-# Topics Covered
+# See Also
 
 - [[Glossary: Algebraic Data Types]]
 - [Covariance][scala-variances]
