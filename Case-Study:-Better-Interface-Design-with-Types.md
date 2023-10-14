@@ -4,7 +4,10 @@ We can bring [[Algebraic Data Types|Glossary: Algebraic Data Types]] to bear on 
 
 Here, we'll explore a hypothetical situation where we want to increase the capabilities of a service and help consumers better understand how to use it.
 
-See [`src/main/scala/betterInterfaceDesignWithTypes` for sources](https://github.com/michaelahlers/scala-guide/tree/main/src/main/scala/betterInterfaceDesignWithTypes) related to this guide.
+# Sources
+
+- [`src/main/scala/betterInterfaceDesignWithTypes`](https://github.com/michaelahlers/scala-guide/tree/main/src/main/scala/betterInterfaceDesignWithTypes)
+- [`src/test/scala/betterInterfaceDesignWithTypes`](https://github.com/michaelahlers/scala-guide/tree/main/src/main/scala/betterInterfaceDesignWithTypes)
 
 # See Also
 
