@@ -11,7 +11,7 @@ Here, we'll explore a hypothetical situation where we want to increase the capab
 - `sealed` types
 - `implicit` method injection
 
-[glossary-algebraic-data-types]: [Glossary: Algebraic Data Types.md]
+[glossary-algebraic-data-types]: Glossary: Algebraic Data Types.md
 
 # What problem are we solving?
 
