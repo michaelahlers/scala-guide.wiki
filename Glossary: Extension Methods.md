@@ -8,7 +8,7 @@ Let's illustrate this.
 
 # Scala 2
 
-While the ergonomics _feel_ natural, we generally avoid adding methods to data classes as we're essentially marrying business logic with our models (never mind how we can't easily add methods to classes we don't own except by using inheritance and [delegation][wikipedia-delegation-pattern], which is awkward):
+While the ergonomics _feel_ natural, we generally avoid adding methods to data classes as we're essentially marrying business logic with our models (never mind how we can't easily add methods to classes we don't own except by using inheritance and [delegation][wikipedia-delegation-pattern]):
 
 ```scala
 case class User(givenName: String, familyName: String) {
