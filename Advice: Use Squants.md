@@ -17,9 +17,7 @@ Bonus: it supports the Java Virtual Machine, [JavaScript][scala-js], and [native
 
 But you want to anyway, right? Sure, it's a fun project, but you're unlikely to write a similar library or framework as well as a dedicated team and community with considerable expertise and experience. And even if you did, now you've incurred a commensurate maintenance overhead. For most of us, our business or customer value is _not_ found in this domain.
 
-We return to a question every software engineer should ask themselves all day long: "What problem am I solving?"
-
-Am I building a tool to work with monetary amounts? Or am I pricing products correctly for my customers?
+We return to a question every software engineer should ask themselves all day long: "What problem am I solving?" Am I building a tool to work with monetary amounts? Or am I, say, pricing products correctly for my customers?
 
 # It doesn't fit my needs!
 
