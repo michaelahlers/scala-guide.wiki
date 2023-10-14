@@ -4,12 +4,13 @@ I've seen this enough times in my career it's worth mentioning: either out of ig
 
 The Scala ecosystem presents a uniquely powerful framework and library that addresses a dizzyingly wide variety of needs in the form of [Typelevel's Squants project][github-typelevel-squants].
 
-As a library, Squants supports the representation and analysis of time, space, energy, _et cetera_, but more relevant to my readers is its support for information and data rates (_e.g._, kilobytes, bytes per second), [money, currencies, exchange rates, and prices][github-typelevel-squants-market] (_e.g._, $10, convert Dollars to Yen).
+As a library, Squants supports the representation and analysis of time, space, energy, _et cetera_, but more relevant to my readers is its support for [information and data rates][github-typelevel-squants-information] (_e.g._, kilobytes, bytes per second), [money, currencies, exchange rates, and prices][github-typelevel-squants-market] (_e.g._, $10, convert Dollars to Yen).
 
 Bonus: it supports the Java Virtual Machine, [JavaScript][scala-js], and [native][scala-native] compilation targets.
 
 [wikipedia-not-invented-here]: https://en.wikipedia.org/wiki/Not_invented_here
-[github-typelevel-squants-market]: https://github.com/typelevel/squants/tree/master/shared/src/main/scala/squants/market
+[github-typelevel-squants-information]: https://github.com/typelevel/squants/tree/650d4897a22b6aea214a885af06837b7d59e3d58/shared/src/main/scala/squants/information
+[github-typelevel-squants-market]: https://github.com/typelevel/squants/tree/650d4897a22b6aea214a885af06837b7d59e3d58/shared/src/main/scala/squants/market
 [scala-js]: https://www.scala-js.org/
 [scala-native]: https://scala-native.org/
 
