@@ -56,6 +56,12 @@ import com.softwaremill.diffx.Diff
 import com.softwaremill.diffx.generic.auto._
 
 object instances {
+
+  /** You may wish to derive parts of the object graph should the need arise to compare isolated parts.*/
+  implicit val diffProduct: Diff[Product] =
+    Diff.summon[Product]
+
+  /** Otherwise, you can benefit from automatic derivation apart from test code. */
   implicit val diffFulfillment: Diff[Fulfillment] =
     Diff.summon[Fulfillment]
 }
