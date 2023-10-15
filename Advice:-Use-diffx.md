@@ -6,6 +6,8 @@ Writing tests can often be a challenge. Reading error messages when their assert
 
 Rather than explain with a thousand words, I'll let a pair of screenshots do the talking.
 
+# Illustrations
+
 While more recent versions of ScalaTest try to help, it could be more obvious where the actual value differs from the expected. This illustration shows how a built-in matcher makes it hard to spot the difference:
 
 ![hard-to-read assertion error][illustration-hard-to-read]
