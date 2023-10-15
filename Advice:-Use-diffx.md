@@ -84,8 +84,8 @@ compare(actual, expected)
 
 This approach provides a few benefits:
 
-- If a problem with compilation occurs, it will be isolated and easier to find (_i.e._, orthogonal to tests).
-- You've effectively cached the derivation of your `Diff` instances, permitting easy reuse.
-- Consumers outside your test can leverage them also, which justifies defining them with locality to your model definitions (as opposed to your tests).
+1. If a problem with compilation occurs, it will be isolated and easier to find (_i.e._, orthogonal to tests).
+1. You've effectively cached the derivation of your `Diff` instances, permitting easy reuse.
+1. Consumers outside your test can leverage them also, which justifies defining them with locality to your model definitions (as opposed to your tests).
 
 [read-the-docs-diffx-usage-derivation]: https://diffx-scala.readthedocs.io/en/latest/usage/derivation.html
